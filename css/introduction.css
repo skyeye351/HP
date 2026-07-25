@@ -1,0 +1,416 @@
+/* 全体基本設定 */
+main {
+  background-color: #f9f9f9;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* layout部分：sceneryとoverview-boxを横並びで中央配置 */
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #fff;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 85%;
+  box-sizing: border-box;
+  margin-top: 20px;
+}
+
+.overview-box {
+  width: 50%; /* 明確に半分指定 */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center; /* 垂直中央寄せ（任意） */
+}
+
+.overview-section {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+/* 左側の画像 */
+.scenery {
+  flex: 1 1 300px; /* 最小幅を確保しつつ伸縮可能に */
+  min-width: 0;
+}
+
+.scenery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 右側のテキストボックス */
+.overview-text {
+  flex: 1 1 400px; /* 最小幅を確保しつつ伸縮可能に */
+  padding: 30px;
+  min-width: 0; /* テキストのはみ出し防止 */
+  word-break: break-word; /* 単語で折り返す */
+}
+
+.overview-text p{
+  line-height: 200%;
+}
+
+/* タイトルと全体見出し */
+.title {
+  text-align: center;
+  margin-bottom: 0;
+  max-width: 85%;
+  width: 100%;
+}
+
+.title hr {
+    border: none;
+  border-top: 1px solid #ccc;
+  width: 100%;
+  max-width: 100%;
+}
+
+main h1 {
+  color: rgb(0, 136, 34);
+  font-size: 2em;
+  text-align: center;
+}
+
+main h2 {
+  margin-top: 40px;
+  color: rgb(0, 136, 34);
+  border-left: 5px solid rgb(0, 136, 34);
+  padding-left: 10px;
+  font-size: 1.4em;
+  text-align: left;
+}
+
+.explanation {
+  margin-top: 20px;
+  text-align: left;
+  line-height: 200%;
+}
+
+.business-box .explanation {
+  margin-top: 0%;
+}
+
+
+.explanation h2 {
+  margin-top: 0%;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ccc;
+  width: 100%;
+  max-width: 85%;
+}
+
+
+/* mainエリア */
+.introduction-wraper {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 20px;
+}
+
+/* business-box横幅を拡大し中央寄せ */
+.business-box {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 85%;
+  margin: 0 auto;
+  margin-bottom: 21.4px;
+  box-sizing: border-box;
+}
+
+/* 各業務の項目 */
+.business-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: nowrap;
+}
+
+/* 画像設定 */
+.business-item img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   ファーストビュー (Hero)
+========================================= */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 20px;
+    gap: 50px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text .sub-title {
+    color: #0056b3;
+    
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero-text .line {
+    width: 60px;
+    height: 4px;
+    background: #0056b3;
+    margin-bottom: 30px;
+}
+
+.hero-text h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.hero-text p {
+    color: #555;
+    font-size: 16px;
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* =========================================
+   サービスエリア
+========================================= */
+.services {
+    max-width: 1200px;
+    margin: 100px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title p {
+    color: #0056b3;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    margin-top: 10px;
+}
+
+/* Gridレイアウト */
+.business-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* ⑤ カードデザイン & ⑥ アニメーション */
+.service-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 40px 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+.service-card .icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #666;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.service-card a {
+    color: #0056b3;
+    font-weight: bold;
+    font-size: 15px;
+    display: inline-block;
+}
+
+.service-card a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   CTAエリア (コンタクトバナー)
+========================================= */
+.contact-banner {
+    background: linear-gradient(135deg, #0056b3, #00a2ff);
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px;
+    margin-top: 100px;
+}
+
+.contact-banner h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.contact-banner p {
+    font-size: 18px;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.btn-contact {
+    display: inline-block;
+    background: #fff;
+    color: #0056b3;
+    padding: 18px 50px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-contact:hover {
+    background: #f1f1f1;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+@media screen and (max-width: 1100px) {
+  .business-item {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .business-item img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+  }
+
+  .subtitle {
+    width: 100%;
+    margin-top: 10px;
+    text-align: left;
+  }
+  .explanation {
+    width: 100%;
+    margin-top: 10px;
+    text-align: left;
+  }
+
+  .layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .overview-box {
+    width: 100%;
+  }
+
+  .scenery {
+    width: 100%;
+    max-width: 100%;
+    order: 1;
+  }
+
+  .overview-section {
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  .overview-text {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px;
+    text-align: left;
+  }
+
+  .scenery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .overview-text {
+    padding: 20px;
+    text-align: left;
+  }
+
+  .overview-text p {
+    max-width: 85%;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .business-item {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .business-item img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+  }
+
+  .explanation {
+    margin-top: 10px;
+    text-align: left;
+  }
+}

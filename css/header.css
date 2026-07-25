@@ -1,0 +1,453 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9f9f9;
+}
+
+a {
+  color: black;          /* 通常のリンク色を黒に */
+  text-decoration: none; /* 下線を消したい場合 */
+}
+  
+/* 上部情報バー */
+.top-header .info-bar {
+  min-height: 3.75rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 0.3rem;
+  background-color: white;
+  border-bottom: 1px solid #f9f9f9;
+  flex-wrap: wrap;
+  min-height: 3.5rem;
+  z-index: 999; /*最前面*/
+}
+  
+/* 会社のロゴのスタイル */
+.logo {
+  width: 3.75rem;
+  border-radius: 10%;
+  height: auto;
+  display: block; /* 追加 */
+}
+
+/* 会社名のスタイル */
+.header-company-name {
+  font-size: 1.875rem;
+  font-weight: bold;
+}
+
+/* 会社名とロゴの調整 */
+.info-companys {
+  display: flex;
+  align-items: center;
+  margin-left: 0.625rem; /* 10px -> 0.625rem */
+  align-items: center;
+  gap: 0.5rem
+}
+  
+/* ナビゲーションメニュー */
+.main-bar {
+  display: flex;
+  position: fixed;
+  top: 0;
+  right: 0;
+  align-items: center;
+  height: 3.5rem; /* ロゴの高さと合わせる */
+  padding: 0.5rem 0.625rem 0 0;
+  z-index: 1000;
+}
+
+.main-nav {
+  display: flex;
+  background-color: rgb(0, 136, 34);
+  border-radius: 60px;
+  border: 1px solid rgb(0, 136, 34); 
+}
+  
+.main-nav a {
+  color: white;
+  padding: 0.9375rem 1.25rem;
+  text-decoration: none;
+  border-radius: 60px;
+  font-weight: bold;
+}
+
+/* アニメーション */
+.main-nav a:hover{
+  transition: .4s;
+  color: rgb(0, 136, 34);
+  background-color: white;
+}
+
+.main-nav a.active {
+  background-color: white;
+  color: rgb(0, 136, 34);
+}
+  
+.contact-button {
+  margin-left: 0.625rem;
+  padding: 0.9375rem 1.25rem;
+  border-radius: 60px;
+  font-weight: bold;
+  background-color: rgb(0, 136, 34);
+  color: white;
+  border: 2px solid rgb(0, 136, 34);
+  text-decoration: none;
+}
+  
+.contact-button:hover {
+  transition: .4s;
+  background-color:  white;
+  color: rgb(0, 136, 34);
+}
+
+.contact-button.active {
+  background-color: white;
+  color: rgb(0, 136, 34);
+}
+  
+/* ハンバーガーリスト */
+.header-menu {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  background-color: #ccc;
+  list-style: none;
+  margin: 0;
+  padding: 100px 0 0 0;
+  display: none; /* 初期状態で非表示 */
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-y: auto; /* これでスクロール有効 */
+  z-index: 100;
+}
+
+.header-menu-btn:checked ~ .header-menu {
+  display: flex;
+  background-color: rgb(87, 228, 94);
+}
+
+.header-menu li {
+  padding: 15px 0;
+  margin: 0 54px;
+  opacity: 0;
+  text-align: center;
+  border-bottom: 1px solid #ccc;
+  transition: opacity 0.5s ease;
+}
+
+.header-menu-btn:checked ~ .header-menu li {
+  opacity: 1;
+}
+
+.header-menu a {
+  display: inline-block;
+  font-size: 1rem;
+  color: white;
+  text-decoration: none;
+  padding: 10px 10px;
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header-menu a:hover {
+  transform: translateY(-5px) scale(1.05);
+  background-color: rgb(0, 136, 34);
+  box-shadow: 0 10px 20px rgba(0, 136, 34, 0.6);
+}
+
+.header-menu-btn:checked ~ .header-menu a {
+  opacity: 1;
+}
+
+.header-menu-btn {
+  display: none;
+  position: fixed;
+  z-index: 999;
+}
+
+.header-menu-icon {
+  display: none;
+  position: fixed;
+  top: o;
+  right: 0.9375rem;
+  border-radius: 50%;
+  background-color: rgb(0, 136, 34);
+  cursor: pointer;
+  padding: 1.5rem 0.875rem;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  z-index: 999;
+}
+
+.navicon {
+  background: #ddd;
+  display: block;
+  height: 3px;
+  width: 26px;
+  position: relative;
+  transition: 0.3s cubic-bezier(0.04, 0.04, 0.12, 0.96) 0.1s;
+}
+
+.navicon:before,
+.navicon:after {
+  content: "";
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  background: #ddd;
+  transition: 0.3s cubic-bezier(0.04, 0.04, 0.12, 0.96) 0.1s;
+}
+
+.navicon:before {
+  top: 9px;
+}
+
+.navicon:after {
+  bottom: 9px;
+}
+
+/* 疑似アニメーション */
+.header-menu-btn:checked ~ .header-menu-icon .navicon:before {
+  transform: rotate(-45deg);
+  top: 0;
+}
+
+.header-menu-btn:checked ~ .header-menu-icon .navicon:after {
+  transform: rotate(45deg);
+  bottom: 0;
+}
+
+.header-menu-btn:checked ~ .header-menu-icon .navicon {
+  background: rgba(0, 0, 0, 0);
+  transition: 0.2s cubic-bezier(0.04, 0.04, 0.12, 0.96) 0.1s;
+}
+
+.mail-icon {
+  display: inline-block;
+  vertical-align: middle;
+  color: rgba(0, 136, 34, 0.6);
+  line-height: 1;
+  position: relative;
+  width: 1.06667em;
+  height: 0.8em;
+  border: 0.1em solid currentColor;
+  border-radius: 0.1em;
+  box-sizing: content-box;
+  overflow: hidden;
+}
+
+.mail-icon::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0.75425em;
+  height: 0.75425em;
+  border: 0.1em solid currentColor;
+  border-top-color: transparent;
+  border-right-color: transparent;
+  border-radius: 0 0 0 0.1em;
+  box-sizing: content-box;
+  transform: translate(-50%, -50%) rotate(-45deg) skew(10deg, 10deg);
+  z-index: 9999;
+}
+
+.circle-wrapper {
+  top: 6px;
+  right: 10px;
+  display: none;
+  position: fixed;
+  justify-content: center;
+  align-items: center;
+  width: 3em;
+  height: 3em;
+  border: 2px solid rgba(0, 136, 34, 0.6);
+  border-radius: 50%;
+  background-color: white; /* お好みで */
+  z-index: 9999;
+}
+
+.circle-wrapper:hover {
+  background-color: rgb(0, 136, 34);
+  border-color: rgb(0, 136, 34);
+}
+
+.circle-wrapper:hover .mail-icon {
+  color: white;
+  border-color: white;
+}
+
+.circle-wrapper:hover .mail-icon::before {
+  border-color: white;
+  border-top-color: transparent;
+  border-right-color: transparent;
+}
+
+.image-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%; /* 必要なら max-width を追加 */
+}
+/* ヘッダーの画像詳細 */
+.image-gazo {
+  width: 100%;
+  height: 40vh;
+  object-fit: cover;
+  object-position: down;
+}
+
+/* 画像にかぶせる見出し */
+.rounded-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 40vh;
+  background-color: rgba(0, 136, 34, 0.6);
+  color: white;
+  font-weight: bold;
+  font-size: 2vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  clip-path: polygon(0 0, 80% 0, 100% 100%, 0% 100%);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* 画面サイズによって表示方法を変える */
+@media (max-width: 1287px) {
+  .main-bar {
+    display: none;
+  }
+
+  .info-items {
+    display: none;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .contact-button {
+    display: none;
+  }
+
+  .header-menu-icon {
+    display: inline-block;
+  }
+
+  .header-menu-btn:checked ~ .header-menu {
+    display: block;
+  }
+
+  .contact-button-sp {
+    display: inline-block;
+  }
+
+  .circle-wrapper {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 768px){
+  .header-company-name {
+    font-size: 23px;
+    font-weight: bold;
+  }
+  
+  .info-items {
+    display: none;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .contact-button {
+    display: none;
+  }
+
+  .header-menu-icon {
+    display: inline-block;
+
+  }
+
+  .header-menu-btn:checked ~ .header-menu {
+    display: block;
+  }
+
+  .contact-button-sp {
+    display: inline-block;
+  }
+
+  .circle-wrapper {
+    display: inline-flex;
+  }
+
+  .image-gazo {
+    width: 100%;
+    height: 20vh;
+    object-fit: cover;
+    object-position: down;
+  }
+  .rounded-box {
+    width: 50%;
+    height: 20vh;
+    font-size: 4vw;
+  }
+}
+
+@media (max-width: 400px) {
+  .header-company-name {
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  .info-items {
+    display: none;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .contact-button {
+    display: none;
+  }
+
+  .header-menu-icon {
+    display: inline-block;
+
+  }
+
+  .header-menu-btn:checked ~ .header-menu {
+    display: flex;
+  }
+
+  .contact-button-sp {
+    display: inline-block;
+  }
+
+  .circle-wrapper {
+    display: inline-flex;
+  }
+
+  .image-gazo {
+    width: 100%;
+    height: 20vh;
+    object-fit: cover;
+    object-position: down;
+  }
+  .rounded-box {
+    width: 60%;
+    height: 20vh;
+    font-size: 4vw;
+  }
+}
