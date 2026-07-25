@@ -1,416 +1,413 @@
-/* 全体基本設定 */
-main {
-  background-color: #f9f9f9;
-  color: #333;
+@charset "UTF-8";
+
+/* ==================================================
+   Base & Variables
+================================================== */
+:root {
+  --primary-color: #0056b3; /* メインの青色 */
+  --text-main: #333333; /* 基本テキスト色 */
+  --text-light: #666666; /* サブテキスト色 */
+  --bg-light: #f5f7fa; /* 薄い背景色 */
+  --border-color: #e0e4e8; /* ボーダー色 */
+  --content-width: 1200px; /* コンテンツ最大幅 */
+}
+
+body {
+  font-family:
+    "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    Meiryo, sans-serif;
+  color: var(--text-main);
+  line-height: 1.6;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 100vh;
-  box-sizing: border-box;
+  background-color: #ffffff;
 }
 
-/* layout部分：sceneryとoverview-boxを横並びで中央配置 */
-.layout {
-  display: flex;
-  flex-wrap: wrap;
-  background-color: #fff;
-  justify-content: center;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  border-radius: 12px;
-  overflow: hidden;
-  width: 100%;
-  max-width: 85%;
-  box-sizing: border-box;
-  margin-top: 20px;
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
 }
 
-.overview-box {
-  width: 50%; /* 明確に半分指定 */
-  box-sizing: border-box;
-  display: flex;
-  align-items: center; /* 垂直中央寄せ（任意） */
-}
-
-.overview-section {
-  padding-left: 30px;
-  padding-right: 30px;
-}
-
-/* 左側の画像 */
-.scenery {
-  flex: 1 1 300px; /* 最小幅を確保しつつ伸縮可能に */
-  min-width: 0;
-}
-
-.scenery img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* 右側のテキストボックス */
-.overview-text {
-  flex: 1 1 400px; /* 最小幅を確保しつつ伸縮可能に */
-  padding: 30px;
-  min-width: 0; /* テキストのはみ出し防止 */
-  word-break: break-word; /* 単語で折り返す */
-}
-
-.overview-text p{
-  line-height: 200%;
-}
-
-/* タイトルと全体見出し */
-.title {
-  text-align: center;
-  margin-bottom: 0;
-  max-width: 85%;
-  width: 100%;
-}
-
-.title hr {
-    border: none;
-  border-top: 1px solid #ccc;
-  width: 100%;
+img {
   max-width: 100%;
+  height: auto;
 }
 
-main h1 {
-  color: rgb(0, 136, 34);
-  font-size: 2em;
-  text-align: center;
-}
-
-main h2 {
-  margin-top: 40px;
-  color: rgb(0, 136, 34);
-  border-left: 5px solid rgb(0, 136, 34);
-  padding-left: 10px;
-  font-size: 1.4em;
-  text-align: left;
-}
-
-.explanation {
-  margin-top: 20px;
-  text-align: left;
-  line-height: 200%;
-}
-
-.business-box .explanation {
-  margin-top: 0%;
-}
-
-
-.explanation h2 {
-  margin-top: 0%;
-}
-
-hr {
-  border: none;
-  border-top: 1px solid #ccc;
+/* ==================================================
+   Header
+================================================== */
+.header {
   width: 100%;
-  max-width: 85%;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-
-/* mainエリア */
-.introduction-wraper {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  margin-top: 20px;
-}
-
-/* business-box横幅を拡大し中央寄せ */
-.business-box {
-  background-color: #fff;
-  padding: 40px;
-  border-radius: 15px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-  max-width: 85%;
+.header-inner {
+  max-width: var(--content-width);
   margin: 0 auto;
-  margin-bottom: 21.4px;
-  box-sizing: border-box;
-}
-
-/* 各業務の項目 */
-.business-item {
+  padding: 0 20px;
+  height: 80px;
   display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
 }
 
-/* 画像設定 */
-.business-item img {
-  width: 150px;
-  height: 150px;
-  object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+.logo {
+  height: 40px; /* ロゴサイズに合わせて調整 */
 }
 
-/* =========================================
-   ファーストビュー (Hero)
-========================================= */
-.hero {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: 1200px;
-    margin: 80px auto;
-    padding: 0 20px;
-    gap: 50px;
+.global-nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 30px;
 }
 
-.hero-text {
-    flex: 1;
+.global-nav a {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text-main);
+  padding: 10px 0;
+  position: relative;
 }
 
-.hero-text .sub-title {
-    color: #0056b3;
-    
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
+/* アクティブ状態・ホバー時の青い下線 */
+.global-nav a.active,
+.global-nav a:hover {
+  color: var(--primary-color);
 }
-
-.hero-text h1 {
-    font-size: 48px;
-    margin-bottom: 15px;
-}
-
-.hero-text .line {
-    width: 60px;
-    height: 4px;
-    background: #0056b3;
-    margin-bottom: 30px;
-}
-
-.hero-text h2 {
-    font-size: 28px;
-    margin-bottom: 20px;
-    line-height: 1.5;
-}
-
-.hero-text p {
-    color: #555;
-    font-size: 16px;
-}
-
-.hero-image {
-    flex: 1;
-}
-
-.hero-image img {
-    border-radius: 20px;
-    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-}
-
-/* =========================================
-   サービスエリア
-========================================= */
-.services {
-    max-width: 1200px;
-    margin: 100px auto;
-    padding: 0 20px;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 60px;
-}
-
-.section-title p {
-    color: #0056b3;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.section-title h2 {
-    font-size: 32px;
-    margin-top: 10px;
-}
-
-/* Gridレイアウト */
-.business-box {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-}
-
-/* ⑤ カードデザイン & ⑥ アニメーション */
-.service-card {
-    background: #fff;
-    border-radius: 15px;
-    padding: 40px 30px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-    transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
-}
-
-.service-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
-}
-
-.service-card .icon {
-    font-size: 45px;
-    margin-bottom: 20px;
-}
-
-.service-card h3 {
-    font-size: 22px;
-    margin-bottom: 15px;
-}
-
-.service-card p {
-    color: #666;
-    margin-bottom: 25px;
-    flex-grow: 1;
-}
-
-.service-card a {
-    color: #0056b3;
-    font-weight: bold;
-    font-size: 15px;
-    display: inline-block;
-}
-
-.service-card a:hover {
-    text-decoration: underline;
-}
-
-/* =========================================
-   CTAエリア (コンタクトバナー)
-========================================= */
-.contact-banner {
-    background: linear-gradient(135deg, #0056b3, #00a2ff);
-    color: #fff;
-    text-align: center;
-    padding: 80px 20px;
-    margin-top: 100px;
-}
-
-.contact-banner h2 {
-    font-size: 32px;
-    margin-bottom: 20px;
-}
-
-.contact-banner p {
-    font-size: 18px;
-    margin-bottom: 40px;
-    opacity: 0.9;
+.global-nav a.active::after,
+.global-nav a:hover::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary-color);
 }
 
 .btn-contact {
-    display: inline-block;
-    background: #fff;
-    color: #0056b3;
-    padding: 18px 50px;
-    border-radius: 50px;
-    font-size: 18px;
-    font-weight: bold;
-    transition: 0.3s;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  background-color: var(--primary-color);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-
 .btn-contact:hover {
-    background: #f1f1f1;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  background-color: #004494;
 }
 
-@media screen and (max-width: 1100px) {
-  .business-item {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    text-align: left;
+/* ==================================================
+   Hero Section
+================================================== */
+.hero-section {
+  position: relative;
+  background: #fdfdfd;
+  /* 背景画像の設定: 右側に画像を配置し、左側は白のグラデーションでテキストを読みやすくする */
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 255, 255, 0.9) 45%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    url("../image/hero-bg.jpg"); /* todo:実際の背景画像パスに書き換えてください */
+  background-position: right center;
+  background-size: cover;
+  padding: 100px 20px;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-subtitle {
+  color: var(--primary-color);
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  font-size: 48px;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin: 0 0 20px 0;
+  letter-spacing: 2px;
+}
+
+.divider-left {
+  width: 190px;
+  height: 3px;
+  background-color: var(--primary-color);
+  border: none;
+  margin: 0 0 30px 0;
+}
+
+.hero-catchphrase {
+  font-size: 24px;
+  color: var(--primary-color);
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+.hero-text {
+  font-size: 16px;
+  color: var(--text-main);
+  line-height: 2;
+  font-weight: 500;
+}
+
+/* ==================================================
+   Services Section (Grid Layout)
+================================================== */
+.services-section {
+  background-color: var(--bg-light);
+  padding: 80px 20px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-subtitle {
+  color: var(--primary-color);
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin: 0 0 20px 0;
+}
+
+.divider-center {
+  width: 40px;
+  height: 3px;
+  background-color: var(--primary-color);
+  border: none;
+  margin: 0 auto;
+}
+
+.services-grid {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* PC時は4カラム */
+  gap: 24px;
+}
+
+.service-card {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.card-icon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* アイコン用プレースホルダーの見た目（実際の画像を入れる場合は削除可） */
+.icon-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #1a1a1a;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--text-light);
+  line-height: 1.6;
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.card-link {
+  margin-top: auto; /* Flexboxにより常に下部に配置 */
+  color: var(--primary-color);
+  font-size: 13px;
+  font-weight: bold;
+  align-self: flex-end; /* 右寄せ */
+}
+.card-link:hover {
+  text-decoration: underline;
+}
+
+/* ==================================================
+   CTA Section
+================================================== */
+.cta-section {
+  background-color: var(--primary-color);
+  background-image: radial-gradient(
+    circle at top right,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 40%
+  );
+  padding: 60px 20px;
+}
+
+.cta-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.cta-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cta-icon {
+  background: #fff;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cta-text h2 {
+  color: #fff;
+  font-size: 24px;
+  margin: 0 0 8px 0;
+}
+
+.cta-text p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  margin: 0;
+}
+
+.btn-cta {
+  background-color: #fff;
+  color: var(--primary-color);
+  font-weight: bold;
+  padding: 16px 40px;
+  border-radius: 30px; /* 角丸ボタン */
+  font-size: 16px;
+  display: inline-block;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.btn-cta:hover {
+  background-color: #f0f0f0;
+}
+
+/* ==================================================
+   Responsive (Tablet & Mobile)
+================================================== */
+@media screen and (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr); /* タブレット時は2カラム */
   }
 
-  .business-item img {
-    width: 100%;
-    max-width: 300px;
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .hero-catchphrase {
+    font-size: 20px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
     height: auto;
+    padding: 15px 20px;
+    gap: 15px;
   }
 
-  .subtitle {
-    width: 100%;
-    margin-top: 10px;
-    text-align: left;
-  }
-  .explanation {
-    width: 100%;
-    margin-top: 10px;
-    text-align: left;
+  .global-nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
   }
 
-  .layout {
+  .hero-section {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.95)),
+      url("../image/hero-bg.jpg");
+    background-position: center;
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  .hero-content {
+    display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  .overview-box {
-    width: 100%;
+  .divider-left {
+    margin: 0 auto 30px auto;
   }
 
-  .scenery {
-    width: 100%;
-    max-width: 100%;
-    order: 1;
+  .services-grid {
+    grid-template-columns: 1fr; /* スマホ時は1カラム */
   }
 
-  .overview-section {
-    width: 100%;
-    padding: 0 20px;
-    box-sizing: border-box;
+  .cta-inner {
+    flex-direction: column;
+    text-align: center;
   }
 
-  .overview-text {
-    width: 100%;
-    max-width: 100%;
-    padding: 20px;
-    text-align: left;
-  }
-
-  .scenery img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .overview-text {
-    padding: 20px;
-    text-align: left;
-  }
-
-  .overview-text p {
-    max-width: 85%;
-  }
-}
-
-@media screen and (max-width: 600px) {
-  .business-item {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .business-item img {
-    width: 100%;
-    max-width: 300px;
-    height: auto;
-  }
-
-  .explanation {
-    margin-top: 10px;
-    text-align: left;
+  .cta-left {
+    flex-direction: column;
   }
 }
