@@ -1,157 +1,246 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="../image/logo.ico" type="image/x-icon">
-  <link rel="stylesheet" href="../css/introduction.css" type="text/css">
-  <link rel="stylesheet" href="../css/header.css">
-  <link rel="stylesheet" href="../css/footer.css" type="text/css">
-  <title>事業紹介-インフォレックス株式会社</title>
-</head>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../image/logo.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="../css/introduction.css" type="text/css" />
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="../css/footer.css" type="text/css" />
+    <title>事業紹介-インフォレックス株式会社</title>
+  </head>
 
-<body>
-  <header class="top-header">
-    <div class="info-bar">
-      <div class="info-companys">
-        <a href="../">
-            <img src="../image/logo.jpg" alt="ロゴ" class="logo">
-        </a>
-        <span class="header-company-name">インフォレックス</span>
-      </div>
-      <!-- ハンバーガメニュー -->
-      <input type="checkbox" class="header-menu-btn" id="header-menu-btn">
-      <label for="header-menu-btn" class="header-menu-icon"><span class="navicon"></span></label>
-
-      <ul class="header-menu">
-        <li class="top"><a href="../" class="active">ホーム</a></li>
-        <li><a href="../greeting">ご挨拶</a></li>
-        <li><a href="../campany">会社情報</a></li>
-        <li><a href="../introduction">事業紹介</a></li>
-        <li><a href="../recruit">採用情報</a></li>
-        <li><a href="../policy">プライバシーポリシー</a></li>
-        <li><a href="../contact/index.php">お問い合わせ</a></li>
-        <li><a href="../bewerbung/index.php">採用応募</a></li>
-      </ul>  
-    </div>
-
-    <!-- 通常メニュー -->
-    <div class="main-bar">
-      <nav class="main-nav">
-        <a href="../">ホーム</a>
-        <a href="../greeting">ご挨拶</a>
-        <a href="../campany">会社情報</a>
-        <a href="../introduction"  class="active">事業紹介</a>
-        <a href="../recruit">採用情報</a>
-        <a href="../policy">プライバシーポリシー</a>
-      </nav>
-      <a href="../contact/index.php" class="contact-button">お問い合わせ</a>
-    </div>
-    <div class="image-wrapper">
-      <img src="../image/img_keshiki7.png" class="image-gazo">
-      <div class="rounded-box">事業紹介</div>
-    </div>
-  </header>
-
-<main>
-        <!-- ① ファーストビュー（ヒーローエリア） -->
-        <section class="hero">
-            <div class="hero-text">
-                <p class="sub-title">SERVICE</p>
-                <h1>事業紹介</h1>
-                <div class="line"></div>
-                <h2>お客様の課題を、<br>テクノロジーで解決する</h2>
-                <p>私たちはシステム開発・インフラ構築・Web制作など幅広いITサービスを提供しています。</p>
-            </div>
-        </section>
-
-        <!-- ② 事業内容エリア -->
-        <section class="services">
-            <div class="section-title">
-                <p>OUR SERVICE</p>
-                <h2>私たちのサービス</h2>
-            </div>
-            
-            <!-- ③ ④ 事業内容をカード化 & Gridレイアウト -->
-            <div class="business-box">
-                <!-- カード1 -->
-                <div class="service-card">
-                    <div class="icon">💻</div>
-                    <h3>Webサイト制作</h3>
-                    <p>コーポレートサイトや採用サイトなど、目的に応じたWebサイトを制作し、ビジネスの成長をサポートします。</p>
-                    <a href="#">詳しく見る →</a>
-                </div>
-
-                <!-- カード2 -->
-                <div class="service-card">
-                    <div class="icon">⚙️</div>
-                    <h3>システム開発</h3>
-                    <p>御社独自の販売管理、在庫管理システムなど、企業業務のシステム化に伴う企画・開発を行います。</p>
-                    <a href="#">詳しく見る →</a>
-                </div>
-
-                <!-- カード3 -->
-                <div class="service-card">
-                    <div class="icon">☁️</div>
-                    <h3>インフラ構築</h3>
-                    <p>社内情報システムの構築支援を行い、社内の情報共有化を促進し、生産性の向上を図ります。</p>
-                    <a href="#">詳しく見る →</a>
-                </div>
-
-                <!-- カード4 -->
-                <div class="service-card">
-                    <div class="icon">🛡️</div>
-                    <h3>セキュリティ対策</h3>
-                    <p>現状のシステムの問題点を改善し、お客様のビジネスを脅威から守る安全な環境を構築します。</p>
-                    <a href="#">詳しく見る →</a>
-                </div>
-
-                <!-- カード5 -->
-                <div class="service-card">
-                    <div class="icon">📈</div>
-                    <h3>DX支援</h3>
-                    <p>インターネットをビジネスにどう生かすか。単なるPRに留まらない新たなビジネスプランを提案致します。</p>
-                    <a href="#">詳しく見る →</a>
-                </div>
-
-                <!-- カード6 -->
-                <div class="service-card">
-                    <div class="icon">📱</div>
-                    <h3>保守・運用サポート</h3>
-                    <p>システム導入後も、お客様が快適かつ安定して利用できるよう、継続的なメンテナンスを行います。</p>
-                    <a href="#">詳しく見る →</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-  <footer>
-    <div class="footer-list">
-        <ul class="menu">
-            <li><a href="../">ホーム</a></li>
+  <body>
+    <!-- ヘッダー -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo-area">
+          <!-- todo デザイン担当様-->
+        </div>
+        <nav class="global-nav">
+          <ul>
             <li><a href="../campany">会社情報</a></li>
-            <li><a href="../introduction">事業紹介</a></li>
+            <li><a href="../services" class="active">サービス</a></li>
+            <li><a href="../cases">事例紹介</a></li>
             <li><a href="../recruit">採用情報</a></li>
-            <li><a href="../policy">プライバシーポリシー</a></li>
-            <li><a href="../contact/index.php">お問い合わせ</a></li>
-            <li><a href="../bewerbung/index.php">採用応募</a></li>
-        </ul>
-    </div>
-    <div class="footer-info">
-        <p class="footer-company-name">インフォレックス株式会社</p>
-        <address>
-        〒950-0087 新潟県新潟市中央区東大通2-5-1<br>
-        カープ新潟ビル 10階<br>
-        <a href="tel:025-212-2140" class="tel">TEL：025-212-2140</a> / FAX：025-212-2141
-        </address>
-    </div>
-  </footer>
-  <script src="../javascript/back_to_top.js"></script>
-  <button id="backToTop" title="ページの先頭へ">
-    <div class="mark-container">
-      <div class="line left"></div>
-      <div class="line right"></div>
-    </div>
-  </button>
-</body>
+            <li><a href="../news">ニュース</a></li>
+            <li><a href="../contact">お問い合わせ</a></li>
+          </ul>
+        </nav>
+        <a href="../contact/index.php" class="btn-contact">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+            ></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          お問い合わせ
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ヒーローセクション -->
+      <section class="hero-section">
+        <div class="hero-content">
+          <span class="hero-subtitle">SERVICE</span>
+          <h1 class="hero-title">事業紹介</h1>
+          <hr class="divider-left">
+          <h2 class="hero-catchphrase">
+            お客様の課題を、テクノロジーで解決する
+          </h2>
+          <p class="hero-text">
+            私たちは、Web制作・システム開発・インフラ構築・<br />
+            DX支援など、幅広いITソリューションを提供しています。<br />
+            お客様のビジネスを深く理解し、最適な技術とアイデアで、<br />
+            成果につながる価値を創出します。
+          </p>
+        </div>
+      </section>
+
+      <!-- サービス一覧セクション -->
+      <section class="services-section">
+        <div class="section-header">
+          <span class="section-subtitle">OUR SERVICES</span>
+          <h2 class="section-title">私たちのサービス</h2>
+          <hr class="divider-center" />
+        </div>
+
+        <div class="services-grid">
+          <!-- サービスカード1 -->
+          <div class="service-card">
+            <div class="card-icon">
+              <img
+                src="../image/zigyoshokai/icon_01.png"
+                alt="Webサイト制作"
+                class="icon-placeholder"
+              />
+            </div>
+            <h3 class="card-title">Webサイト制作</h3>
+            <p class="card-desc">
+              コーポレートサイトやブランドサイト、LPなど、目的に合わせたWebサイトを企画・設計・デザイン・構築します。
+            </p>
+            <!-- <a href="#" class="card-link">詳しく見る &gt;</a> --> <!-- todo: 余裕あれば -->
+          </div>
+
+          <!-- サービスカード2 -->
+          <div class="service-card">
+            <div class="card-icon">
+              <img
+                src="../image/zigyoshokai/icon_02.png"
+                alt="システム開発"
+                class="icon-placeholder"
+              />
+            </div>
+            <h3 class="card-title">システム開発</h3>
+            <p class="card-desc">
+              業務システム・Webアプリ・スマホアプリなどの受託開発を行います。要件定義から運用保守まで一貫してサポートします。
+            </p>
+            <!-- <a href="#" class="card-link">詳しく見る &gt;</a> --> <!-- todo: 余裕あれば -->
+          </div>
+
+          <!-- サービスカード3 -->
+          <div class="service-card">
+            <div class="card-icon">
+              <img
+                src="../image/zigyoshokai/icon_03.png"
+                alt="インフラ構築・運用"
+                class="icon-placeholder"
+              />
+            </div>
+            <h3 class="card-title">インフラ構築・運用</h3>
+            <p class="card-desc">
+              サーバー・ネットワークの設計・構築から運用・監視まで、安定稼働を支えるインフラ基盤を提供します。
+            </p>
+            <!-- <a href="#" class="card-link">詳しく見る &gt;</a> --> <!-- todo: 余裕あれば -->
+          </div>
+
+          <!-- サービスカード4 -->
+          <div class="service-card">
+            <div class="card-icon">
+              <img
+                src="../image/zigyoshokai/icon_04.png"
+                alt="セキュリティ対策"
+                class="icon-placeholder"
+              />
+            </div>
+            <h3 class="card-title">セキュリティ対策</h3>
+            <p class="card-desc">
+              セキュリティ診断や脆弱性対策、セキュリティポリシーの策定など、安心・安全なシステム環境を支援します。
+            </p>
+            <!-- <a href="#" class="card-link">詳しく見る &gt;</a> --> <!-- todo: 余裕あれば -->
+          </div>
+
+          <!-- サービスカード5 -->
+          <div class="service-card">
+            <div class="card-icon">
+              <img
+                src="../image/zigyoshokai/icon_05.png"
+                alt="DX支援・コンサルティング"
+                class="icon-placeholder"
+              />
+            </div>
+            <h3 class="card-title">DX支援・コンサルティング</h3>
+            <p class="card-desc">
+              業務分析や課題整理から、IT活用による業務改善・新規事業立ち上げまで、DX推進をトータルでサポートします。
+            </p>
+            <!-- <a href="#" class="card-link">詳しく見る &gt;</a> --> <!-- todo: 余裕あれば -->
+          </div>
+
+          <!-- サービスカード6 -->
+          <div class="service-card">
+            <div class="card-icon">
+              <img
+                src="../image/zigyoshokai/icon_06.png"
+                alt="モバイルアプリ開発"
+                class="icon-placeholder"
+              />
+            </div>
+            <h3 class="card-title">モバイルアプリ開発</h3>
+            <p class="card-desc">
+              iOS/Androidアプリの企画・デザイン・開発・運用までを一貫して対応。ユーザーに価値を届けるアプリを開発します。
+            </p>
+            <!-- <a href="#" class="card-link">詳しく見る &gt;</a> --> <!-- todo: 余裕あれば -->
+          </div>
+
+          <!-- サービスカード7 -->
+          <div class="service-card">
+            <div class="card-icon">
+              <img
+                src="../image/zigyoshokai/icon_07.png"
+                alt="UI/UXデザイン"
+                class="icon-placeholder"
+              />
+            </div>
+            <h3 class="card-title">UI/UXデザイン</h3>
+            <p class="card-desc">
+              ユーザー体験を重視したUI/UX設計・デザインで、使いやすく、成果につながるサービスづくりを支援します。
+            </p>
+            <!-- <a href="#" class="card-link">詳しく見る &gt;</a> --> <!-- todo: 余裕あれば -->
+          </div>
+
+          <!-- サービスカード8 -->
+          <div class="service-card">
+            <div class="card-icon">
+              <img
+                src="../image/zigyoshokai/icon_08.png"
+                alt="保守・運用サポート"
+                class="icon-placeholder"
+              />
+            </div>
+            <h3 class="card-title">保守・運用サポート</h3>
+            <p class="card-desc">
+              システムの運用・保守・アップデート対応など、リリース後も継続的にサポートし、安定したサービス運用を実現します。
+            </p>
+            <!-- <a href="#" class="card-link">詳しく見る &gt;</a> --> <!-- todo: 余裕あれば -->
+          </div>
+        </div>
+      </section>
+
+      <!-- CTAセクション -->
+      <section class="cta-section">
+        <div class="cta-inner">
+          <div class="cta-left">
+            <div class="cta-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#0056b3"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                ></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <div class="cta-text">
+              <h2>ITの力で、ビジネスの可能性を広げませんか？</h2>
+              <p>課題のご相談やお見積りなど、お気軽にお問い合わせください。</p>
+            </div>
+          </div>
+          <div class="cta-right">
+            <a href="../contact/index.php" class="btn-cta"
+              >お問い合わせはこちら &gt;</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>
